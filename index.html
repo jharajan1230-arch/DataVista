@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataVista | Explore Your Data</title>
+    <link rel="icon" type="image/svg+xml" href="js/favicon.svg">
+
+    <!--css-->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    
+    <!--Application Layout-->
+    <div class="app-container">
+
+        <!--Sidebar-->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <p class="brand-title">DataVista</p>
+                <p>Explore your data</p>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Workspace navigation">
+                    <p class="nav-heading">WORKSPACE</p>
+
+                    <a href="#overview" class="nav-item active">
+                        Overview
+                    </a>
+
+                    <a href="#data-health" class="nav-item">
+                        Data Health
+                    </a>
+
+                    <a href="#smart-insights" class="nav-item">
+                Smart Insights
+                </a>
+
+                    <a href="#detective" class="nav-item">
+                        Data Detective
+                    </a>
+                </nav>
+
+                </aside>
+
+                <!--Main Content-->
+                <main class="main-content">
+
+                    <!--Header-->
+                    <header class="top-header">
+
+                        <div>
+                            <h2>Overview</h2>
+                            <p>Welcome to your data workspace.</p>
+                        </div>
+
+                        <div class="header-actions">
+                           <button class="theme-toggle" id="themeToggle">
+                            🌙 Dark Mode
+                           </button>
+
+
+                        <button class="upload-button" id="uploadButton" type="button">
+                             Upload Dataset
+                        </button>
+
+
+                        <input
+                        type="file"
+                        id="csvFileInput"
+                        accept=".csv,.xlsx,.xls"
+                        hidden
+                    
+                        />
+
+                     </div>
+
+                </header>
+
+
+                    <!--Dashboard Workspace-->
+                    <section class="dashboard" id="overview">
+
+                        <div class="welcome-section">
+                            <h1>Welcome to DataVista</h1>
+
+                            <p>
+                                Explore your data.
+                                Discover meaningful insights.
+
+                            </p>
+                        </div>
+
+
+<!-- Empty Dataset State -->
+<div class="empty-state" id="emptyState">
+
+    <p>No dataset uploaded yet</p>
+
+    <p>
+        Upload a CSV or Excel file to start exploring
+        your data.
+    </p>
+
+</div>
+
+
+<!-- Dataset Preview -->
+<div class="dataset-preview" id="datasetPreview" hidden>
+
+    <div class="dataset-header">
+        <h2>Dataset Preview</h2>
+        <p id="fileName"></p>
+    </div>
+
+    <!-- Dataset Statistics -->
+    <div class="dataset-stats">
+
+        <div class="stat-card">
+            <h3 id="totalRows">0</h3>
+            <p>Total Rows</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="totalColumns">0</h3>
+            <p>Total Columns</p>
+        </div>
+
+    </div>
+
+
+    <!--Data Health Summary-->
+    <div class="health-summary">
+        <h3>Dataset Health Summary</h3>
+        <p id="healthMessage">
+            Upload a dataset to analyze its quality.
+        </p>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+
+        <table id="previewTable" aria-label="Uploaded dataset preview">
+
+            <thead id="previewTableHead">
+            </thead>
+
+            <tbody id="previewTableBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+<!-- Data Health Section -->
+<div class="data-health" id="data-health">
+
+    <h2>Data Health</h2>
+    <p>Understand the quality of your uploaded dataset.</p>
+
+    <div class="dataset-stats">
+
+        <div class="stat-card">
+            <h3 id="missingValues">0</h3>
+            <p>Missing Values</p>
+        </div>
+
+        <div class="stat-card">
+    <h3 id="duplicateRows">0</h3>
+    <p>Duplicate Rows</p>
+    </div>
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- ==========================================
+     SMART INSIGHTS
+========================================== -->
+
+<section class="smart-insights-section" id="smart-insights" hidden>
+
+    <h2>Smart Insights</h2>
+
+    <p class="section-description">
+        Discover useful patterns and statistics in your dataset.
+    </p>
+
+
+    <!-- Statistical Summary -->
+    <div class="insight-card">
+
+        <h3>Statistical Summary</h3>
+
+        <p>Numerical analysis of your dataset.</p>
+
+        <div class="table-container">
+
+            <table id="statisticsTable" aria-label="Statistical summary">
+
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Count</th>
+                        <th>Sum</th>
+                        <th>Average</th>
+                        <th>Median</th>
+                        <th>Minimum</th>
+                        <th>Maximum</th>
+                    </tr>
+                </thead>
+
+                <tbody id="statisticsTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- Category Analysis -->
+    <div class="insight-card">
+
+        <h3>Category Analysis</h3>
+
+        <p>Most frequent values in categorical columns.</p>
+
+        <div class="table-container">
+
+            <table id="categoryTable" aria-label="Category analysis">
+
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Category</th>
+                        <th>Count</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+
+                <tbody id="categoryTableBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- Automatic Insights -->
+    <div class="insight-card">
+
+        <h3>Automatic Insights</h3>
+
+        <p>Observations generated from your uploaded data.</p>
+
+        <div id="automaticInsights"></div>
+
+    </div>
+
+</section>
+
+
+<!-- Data Quality Score -->
+<div class="quality-score-card" hidden>
+
+    <h3>Data Quality Score</h3>
+
+    <div class="quality-score-value">
+        <span id="qualityScore">0</span>
+        <span>/ 100</span>
+    </div>
+
+   <div class="quality-progress">
+    <div
+        id="qualityProgressBar"
+        role="progressbar"
+        aria-label="Data quality score"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+    ></div>
+</div>
+
+    <p id="qualityDescription">
+        Upload a dataset to calculate its quality score.
+    </p>
+
+</div>
+
+
+<!-- Column Quality Report -->
+<div class="column-quality" hidden>
+
+    <h3>Column Quality Report</h3>
+
+    <p>Review missing and invalid values in each column.</p>
+
+    <div class="table-container">
+
+        <table id="qualityTable" aria-label="Column quality report">
+
+            <thead>
+                <tr>
+                    <th>Column</th>
+                    <th>Data Type</th>
+                    <th>Missing</th>
+                    <th>Invalid</th>
+                    <th>Unique Count</th>
+                </tr>
+            </thead>
+
+            <tbody id="qualityTableBody"></tbody>
+
+                </table>
+
+                </div>
+
+                </div>
+
+
+                <!-- Data Detective -->
+<section class="data-detective-section" id="detective" hidden>
+
+    <h2>Data Detective</h2>
+
+    <p>
+        Discover unusual values and potential data quality issues
+        in your dataset.
+    </p>
+
+          <div id="detectiveResults">
+
+        <p>
+            Upload a dataset to investigate unusual values.
+              </p>
+
+               </div>
+
+                </section>
+                
+
+                </section>
+            </main>
+        </div>
+    
+
+    
+<!-- External Libraries -->
+
+<!-- PapaParse: CSV Processing -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.6.1/papaparse.min.js"></script>
+
+<!-- SheetJS: Excel Processing -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+<!-- Chart.js: Data Visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- DataVista JavaScript -->
+<script src="js/script.js"></script>
+<script src="js/charts.js"></script>
+
+</body>
+</html>
